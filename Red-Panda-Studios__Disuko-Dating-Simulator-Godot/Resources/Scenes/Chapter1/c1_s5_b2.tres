@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=5 format=3 uid="uid://bahn0syvcbx4n"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_bino6"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_q7p3c"]
+
+[sub_resource type="Resource" id="Resource_viwxr"]
+script = ExtResource("1_bino6")
+AutoAdvance = false
+Text = "Haha, you’re pretty set on [ICE CREAM FLAVOR], I respect the consistency!"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_wrte6"]
+script = ExtResource("1_bino6")
+AutoAdvance = false
+Text = "BloopBläp MëëtZööt DïgïtÄl Pööf! *hands you both ice cream*"
+Actor = "Ice Cream Bartender"
+Characters = null
+Event = Array[Object]([])
+Responses = Array[Object]([])
+IsResponse = false
+Branch = "4"
+
+[resource]
+script = ExtResource("3_q7p3c")
+Scene = Array[Object]([SubResource("Resource_viwxr"), SubResource("Resource_wrte6")])
+BranchId = "2"
+SceneId = "5"

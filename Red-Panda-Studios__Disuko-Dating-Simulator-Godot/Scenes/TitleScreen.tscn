@@ -1,0 +1,115 @@
+[gd_scene load_steps=10 format=3 uid="uid://dydswwfi47iik"]
+
+[ext_resource type="Texture2D" uid="uid://cg468gtpgembk" path="res://Art/Backgrounds/schoolBG-blur.png" id="1_cqhsa"]
+[ext_resource type="Script" path="res://Scripts/SceneTransitionRect.cs" id="1_u4b5i"]
+[ext_resource type="Texture2D" uid="uid://cry3kd5rnbqjg" path="res://Art/UI/DDSLogo.png" id="2_c7xbk"]
+[ext_resource type="Texture2D" uid="uid://bv6cfi2gef3gb" path="res://Art/UI/Date~!.png" id="3_8mg0a"]
+[ext_resource type="Script" path="res://Scripts/DateButton.cs" id="4_hycd3"]
+[ext_resource type="Texture2D" uid="uid://dvmxdcngdk5aw" path="res://Art/Characters/Disuko/disuitko.png" id="6_0ubrp"]
+
+[sub_resource type="Animation" id="Animation_lbtul"]
+resource_name = "FadeFromWhite"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8teqr"]
+resource_name = "Fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qetji"]
+_data = {
+"FadeFromWhite": SubResource("Animation_lbtul"),
+"FadeToWhite": SubResource("Animation_8teqr")
+}
+
+[node name="TitleScreen" type="Node2D"]
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -577.0
+offset_top = -333.0
+offset_right = 578.0
+offset_bottom = 323.0
+
+[node name="SceneTransitionRect" type="ColorRect" parent="Canvas"]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_u4b5i")
+nextScenePath = "res://Scenes/game_scene.tscn"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Canvas/SceneTransitionRect"]
+libraries = {
+"": SubResource("AnimationLibrary_qetji")
+}
+
+[node name="Background" type="TextureRect" parent="Canvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -4.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cqhsa")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Camera2D" type="Camera2D" parent="Canvas"]
+position = Vector2(577, 333)
+
+[node name="DdsLogo" type="Sprite2D" parent="Canvas"]
+position = Vector2(741, 178)
+scale = Vector2(0.380581, 0.380582)
+texture = ExtResource("2_c7xbk")
+
+[node name="Date Button" type="Button" parent="Canvas"]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 379.0
+offset_right = 716.0
+offset_bottom = 441.0
+action_mode = 0
+script = ExtResource("4_hycd3")
+
+[node name="Date~!" type="Sprite2D" parent="Canvas/Date Button"]
+position = Vector2(121, 38)
+scale = Vector2(0.506579, 0.506579)
+texture = ExtResource("3_8mg0a")
+
+[node name="Disuitko" type="Sprite2D" parent="."]
+position = Vector2(-429.156, 189.188)
+scale = Vector2(0.479318, 0.462328)
+texture = ExtResource("6_0ubrp")
+
+[connection signal="animation_finished" from="Canvas/SceneTransitionRect/AnimationPlayer" to="Canvas/SceneTransitionRect" method="AnimationFinished"]
+[connection signal="pressed" from="Canvas/Date Button" to="Canvas/SceneTransitionRect" method="TransitionScene"]

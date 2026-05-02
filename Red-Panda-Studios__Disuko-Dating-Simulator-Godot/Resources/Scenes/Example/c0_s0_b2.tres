@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=4 format=3 uid="uid://cv287gv7k5q8a"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="1_bi54d"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_pib2o"]
+
+[sub_resource type="Resource" id="Resource_tnnsr"]
+script = ExtResource("1_pib2o")
+AutoAdvance = false
+Text = "GODDAMNIT"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("1_bi54d")
+Scene = Array[Object]([SubResource("Resource_tnnsr")])
+BranchId = ""
+SceneId = ""

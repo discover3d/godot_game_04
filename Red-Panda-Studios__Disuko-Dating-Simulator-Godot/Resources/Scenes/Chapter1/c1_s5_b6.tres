@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=6 format=3 uid="uid://dm80jiuwn154w"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_r46t0"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_1whbx"]
+
+[sub_resource type="Resource" id="Resource_0ikvc"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "Oh.... Okay. That’s alright."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_3n1ny"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "Hey Disuko, you seem pretty bummed out! What do you say we head over to my place and cuddle and get married and ask eachother out over and over and kiss and stuff?"
+Actor = "Shiku"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_gvsv8"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "That would definitely cheer me up. (Smugly) Nice chatting with you, [NAME], but I’ve gotta go hang out with my super awesome new boywife Shiku!"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_1whbx")
+Scene = Array[Object]([SubResource("Resource_0ikvc"), SubResource("Resource_3n1ny"), SubResource("Resource_gvsv8")])
+BranchId = "6"
+SceneId = "5"

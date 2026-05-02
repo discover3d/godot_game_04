@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=12 format=3 uid="uid://cdjpif0rdd7gx"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_r46t0"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="2_6dm6q"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_1whbx"]
+
+[sub_resource type="Resource" id="Resource_kfhx5"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "You begin to move your tongue closer to your ice cream, anticipating the wonderful first bite of [ICE CREAM FLAVOR]...."
+Actor = "Narrator"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_1fp5v"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "Hey, wait, before we eat our ice cream..."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_22wox"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "I just wanted to say..."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_ag4ql"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "Well..."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_ykkdf"]
+script = ExtResource("2_6dm6q")
+
+[sub_resource type="Resource" id="Resource_4hglb"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "Yes"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "5"
+
+[sub_resource type="Resource" id="Resource_c1ua1"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "No"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "6"
+
+[sub_resource type="Resource" id="Resource_pkk67"]
+script = ExtResource("1_r46t0")
+AutoAdvance = false
+Text = "I uh, I think you're really cool!!!!! Do you think you'd maybe want to go out for dinner tomorrow?!!!"
+Actor = "Disuko"
+Characters = null
+Event = Array[Object]([SubResource("Resource_ykkdf")])
+Responses = Array[Object]([SubResource("Resource_4hglb"), SubResource("Resource_c1ua1")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_1whbx")
+Scene = Array[Object]([SubResource("Resource_kfhx5"), SubResource("Resource_1fp5v"), SubResource("Resource_22wox"), SubResource("Resource_ag4ql"), SubResource("Resource_pkk67")])
+BranchId = "5"
+SceneId = "5"

@@ -1,0 +1,145 @@
+[gd_scene load_steps=9 format=3 uid="uid://c2om3hoqb741b"]
+
+[ext_resource type="Texture2D" uid="uid://bpx4882so8am0" path="res://Art/Backgrounds/IceCreamParlor.png" id="1_i3wtc"]
+[ext_resource type="PackedScene" uid="uid://c2pqt7d3234ja" path="res://game_manager.tscn" id="1_kclcj"]
+[ext_resource type="Script" path="res://Scenes/TextWindow.cs" id="3_cmw4s"]
+[ext_resource type="Texture2D" uid="uid://4tuptf4nqf0t" path="res://Art/UI/Text Boxes/TextBox.png" id="3_v7kjh"]
+[ext_resource type="FontFile" uid="uid://bj6k5l4v2sw8f" path="res://Fonts/Keqima.otf" id="4_efy83"]
+[ext_resource type="Resource" uid="uid://c46ve6c6jc7ro" path="res://Resources/Scenes/Chapter1/c1_s1_b0.tres" id="5_u75ek"]
+[ext_resource type="Texture2D" uid="uid://0bl38xdl0s6d" path="res://Art/UI/Text Boxes/SmallButton.png" id="6_l6q05"]
+[ext_resource type="PackedScene" uid="uid://w4dt5kncxnwd" path="res://Nodes/OptionButton.tscn" id="8_p7m17"]
+
+[node name="GameScene" type="Node2D"]
+
+[node name="GameManager" parent="." instance=ExtResource("1_kclcj")]
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_i3wtc")
+
+[node name="Characters" type="Node2D" parent="."]
+
+[node name="Dialog" type="Node2D" parent="." node_paths=PackedStringArray("TextBox", "NameTag", "OptionsRoot", "FieldRoot", "FieldText", "MGRoot", "CharacterRoot")]
+script = ExtResource("3_cmw4s")
+TextBox = NodePath("Text Box/Text")
+NameTag = NodePath("Dialog Pane/Name Tag/Tag")
+OptionsRoot = NodePath("../InteractionPane/Control/Options")
+FieldRoot = NodePath("../InteractionPane/Control/Field")
+FieldText = NodePath("../InteractionPane/Control/Field/LineEdit")
+Deck = ExtResource("5_u75ek")
+MGRoot = NodePath("../InteractionPane/MG")
+CharacterRoot = NodePath("../Characters")
+
+[node name="Dialog Pane" type="Control" parent="Dialog"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name Tag" type="TextureRect" parent="Dialog/Dialog Pane"]
+layout_mode = 0
+offset_left = -540.0
+offset_right = -372.0
+offset_bottom = 59.0
+texture = ExtResource("6_l6q05")
+expand_mode = 1
+
+[node name="Tag" type="RichTextLabel" parent="Dialog/Dialog Pane/Name Tag"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_efy83")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+
+[node name="Text Box" type="Sprite2D" parent="Dialog"]
+position = Vector2(-14.3395, 175.563)
+scale = Vector2(0.562191, 0.562191)
+texture = ExtResource("3_v7kjh")
+
+[node name="Text" type="RichTextLabel" parent="Dialog/Text Box"]
+offset_left = -896.0
+offset_top = -163.0
+offset_right = 902.0
+offset_bottom = 168.0
+theme_override_fonts/normal_font = ExtResource("4_efy83")
+theme_override_font_sizes/normal_font_size = 48
+text = "Epic Gaming!!!"
+visible_characters_behavior = 1
+
+[node name="InteractionPane" type="Node2D" parent="."]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(9.53674e-07, -1.52588e-05)
+
+[node name="MG" type="Node2D" parent="InteractionPane"]
+position = Vector2(-576, -324)
+
+[node name="Control" type="Control" parent="InteractionPane"]
+light_mask = 2
+visibility_layer = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Options" type="Control" parent="InteractionPane/Control"]
+light_mask = 2
+visibility_layer = 2
+anchors_preset = 0
+offset_left = 153.0
+offset_top = -194.0
+offset_right = 193.0
+offset_bottom = -154.0
+
+[node name="Field" type="Control" parent="InteractionPane/Control"]
+visible = false
+light_mask = 2
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.5
+offset_top = -55.5
+offset_right = 100.5
+offset_bottom = 55.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineEdit" type="LineEdit" parent="InteractionPane/Control/Field"]
+light_mask = 2
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -13.5313
+offset_top = -31.0
+offset_right = 13.5313
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="Button" parent="InteractionPane/Control/Field" instance=ExtResource("8_p7m17")]
+layout_mode = 1
+offset_top = -7.99998
+offset_bottom = 59.0
+text = "Confirm"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(1, 1.08664)

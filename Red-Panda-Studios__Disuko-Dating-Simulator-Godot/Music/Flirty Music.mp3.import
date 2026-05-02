@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://da4vx6kjp4wvf"
+path="res://.godot/imported/Flirty Music.mp3-edc2b9df66b7f5b74cfd79148e81f6e6.mp3str"
+
+[deps]
+
+source_file="res://Music/Flirty Music.mp3"
+dest_files=["res://.godot/imported/Flirty Music.mp3-edc2b9df66b7f5b74cfd79148e81f6e6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

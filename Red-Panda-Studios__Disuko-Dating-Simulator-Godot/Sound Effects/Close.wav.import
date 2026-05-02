@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b3a4luao8342i"
+path="res://.godot/imported/Close.wav-6b8c2856b13c17680e18dfb1ba0d1751.sample"
+
+[deps]
+
+source_file="res://Sound Effects/Close.wav"
+dest_files=["res://.godot/imported/Close.wav-6b8c2856b13c17680e18dfb1ba0d1751.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

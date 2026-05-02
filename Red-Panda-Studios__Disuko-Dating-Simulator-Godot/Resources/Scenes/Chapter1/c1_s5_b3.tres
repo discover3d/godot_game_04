@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=10 format=3 uid="uid://dhquxirq0adf1"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_tq47v"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_a1063"]
+
+[sub_resource type="Resource" id="Resource_viwxr"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "BloopBläp MëëtZööt DïgïtÄl Pööf! *hands you both ice cream*"
+Actor = "Ice Cream Bartender"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_wrte6"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "Cheers!"
+Actor = "Disuko"
+Characters = null
+Event = Array[Object]([])
+Responses = Array[Object]([])
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_m3ru2"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "You both eat your ice cream."
+Actor = "Narrator"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_td578"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "Wow, this new Bhlorofrm flavor is pretty good."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_jcdwv"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "Really weird name, though."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_hcknr"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "Hm... yknow, it's scarily close to being chl-"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_p70n3"]
+script = ExtResource("1_tq47v")
+AutoAdvance = false
+Text = "An incredibly handsome, attractive, talented and rather tall panda;  and also some random person are found dead on the floor when the Interdimensional Ice Cream Parlor closed late this afternoon. An unidentified Red Panda, angry at an arcade game, pushed over the cabinet, crushing both. The current theory is that the ice cream bartender misheard the two friends’ order and gave them Chloroform flavor instead of the requested Bloroform Unfortunately, it seems their relationship ended without any romance."
+Actor = "Narrator"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_a1063")
+Scene = Array[Object]([SubResource("Resource_viwxr"), SubResource("Resource_wrte6"), SubResource("Resource_m3ru2"), SubResource("Resource_td578"), SubResource("Resource_jcdwv"), SubResource("Resource_hcknr"), SubResource("Resource_p70n3")])
+BranchId = "3"
+SceneId = "5"

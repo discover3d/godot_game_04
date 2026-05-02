@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyt8il1ow8xoi"]
+
+[ext_resource type="Script" uid="uid://iqowmb1laupi" path="res://ReMappableControls/ReMappableControlsScripts/ReMappableControlsPrefabs_button_script.gd" id="1_1vuxe"]
+[ext_resource type="Script" uid="uid://cj8kd58ssmeas" path="res://ReMappableControls/ReMappableControlsScripts/re_mappable_controls_input.gd" id="1_fsqta"]
+
+[node name="ReMappableControlsInput" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_fsqta")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+
+[node name="InputNameLabel" type="Label" parent="GridContainer"]
+layout_mode = 2
+
+[node name="ReMappableControlsButton" type="Button" parent="GridContainer"]
+layout_mode = 2
+script = ExtResource("1_1vuxe")

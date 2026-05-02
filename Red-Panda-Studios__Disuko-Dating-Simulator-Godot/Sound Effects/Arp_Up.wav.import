@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dvpjvduq5wu6o"
+path="res://.godot/imported/Arp_Up.wav-298fb6aa382f5e60d7b34310c492e28e.sample"
+
+[deps]
+
+source_file="res://Sound Effects/Arp_Up.wav"
+dest_files=["res://.godot/imported/Arp_Up.wav-298fb6aa382f5e60d7b34310c492e28e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

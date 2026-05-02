@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg7pfim5a0dry"]
+
+[ext_resource type="Theme" uid="uid://bok0fqcb66ba" path="res://Themes/controls.tres" id="1_7ep6j"]
+[ext_resource type="Script" uid="uid://c6n3ggye680mb" path="res://ReMappableControls/ReMappableControlsScripts/re_mappable_controls.gd" id="1_ckr7g"]
+
+[node name="ReMappableControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_7ep6j")
+script = ExtResource("1_ckr7g")
+
+[node name="CategoriesGridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonBack" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 41.0
+grow_horizontal = 0
+text = "BACK"
+
+[connection signal="pressed" from="ButtonBack" to="." method="_on_button_pressed"]

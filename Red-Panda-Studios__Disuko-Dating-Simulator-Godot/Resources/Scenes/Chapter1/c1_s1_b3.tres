@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=17 format=3 uid="uid://cp8cmfpj4plul"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_fw6su"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_8kgru"]
+[ext_resource type="Script" path="res://Scripts/Resources/AudioCondition.cs" id="2_mp4k0"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_fyqju"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/SceneSwapEvent.cs" id="3_lig7u"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/VariableMusicWithIntroEvent.cs" id="3_mvhi3"]
+[ext_resource type="AudioStream" uid="uid://dng86756yxckp" path="res://Music/Psytrance Pineapple.mp3" id="3_rf1y2"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_fw6su")
+Character = 1
+Position = 2
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_pc5xy"]
+script = ExtResource("2_mp4k0")
+StoryVariable = "Drum n Banana"
+
+[sub_resource type="Resource" id="Resource_etno2"]
+script = ExtResource("2_mp4k0")
+StoryVariable = "Psytrance Pineapple"
+Intro = ExtResource("3_rf1y2")
+Loop = ExtResource("3_rf1y2")
+
+[sub_resource type="Resource" id="Resource_q041w"]
+script = ExtResource("2_mp4k0")
+StoryVariable = "Rawstyle Raspberry"
+
+[sub_resource type="Resource" id="Resource_3nwnh"]
+script = ExtResource("3_mvhi3")
+PostEvent = true
+StoryVariable = "iceCreamFlavor"
+Conditions = Array[Object]([SubResource("Resource_pc5xy"), SubResource("Resource_etno2"), SubResource("Resource_q041w")])
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_8kgru")
+AutoAdvance = false
+Text = "Heck yeah! I also love [ICE CREAM FLAVOR]. Hey, yknow what, I have the perfect vibe for that, I’ll be right back."
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_8scsg")])
+Event = Array[Object]([SubResource("Resource_3nwnh")])
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_c00bi"]
+script = ExtResource("1_fw6su")
+Character = 1
+Position = 0
+Emotion = 0
+isActive = false
+
+[sub_resource type="Resource" id="Resource_wmj4s"]
+script = ExtResource("3_lig7u")
+SceneId = 2
+
+[sub_resource type="Resource" id="Resource_72diu"]
+script = ExtResource("2_8kgru")
+AutoAdvance = false
+Text = "Wow, what a nice panda. I hope I can get to know him a little more."
+Actor = "Player"
+Characters = Array[Object]([SubResource("Resource_c00bi")])
+Event = Array[Object]([SubResource("Resource_wmj4s")])
+Responses = Array[Object]([])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_fyqju")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_72diu")])
+BranchId = "3"
+SceneId = "1"

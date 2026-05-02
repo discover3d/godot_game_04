@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=10 format=3 uid="uid://d3p1ec6s7a8t"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_11id8"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_6khg3"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_hcp22"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/BitFightersEvent.cs" id="3_vqm5n"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_11id8")
+Character = 2
+Position = 0
+Emotion = 6
+isActive = true
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_6khg3")
+AutoAdvance = false
+Text = "Woah there, back off a little. I know you two are friendly, but I spotted him first!"
+Actor = "Shiku"
+Characters = Array[Object]([SubResource("Resource_8scsg")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_e4q2i"]
+script = ExtResource("2_6khg3")
+AutoAdvance = false
+Text = "..."
+Actor = "Player"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_4p7aq"]
+script = ExtResource("3_vqm5n")
+
+[sub_resource type="Resource" id="Resource_vkf7e"]
+script = ExtResource("2_6khg3")
+AutoAdvance = false
+Text = "Hey... come to think of it... I know something that’ll REALLY catch Disuko’s attention. 1v1 me in BITFIGHTERS so I can absolutely pummel you with my mad epic gamer skillz!!11!!1"
+Actor = "Shiku"
+Characters = null
+Event = Array[Object]([SubResource("Resource_4p7aq")])
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_hcp22")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_e4q2i"), SubResource("Resource_vkf7e")])
+BranchId = "1"
+SceneId = "2"

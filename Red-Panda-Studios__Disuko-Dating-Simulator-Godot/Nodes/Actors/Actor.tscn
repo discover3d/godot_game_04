@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://djljvekrm4u4k"]
+
+[ext_resource type="Script" path="res://Scripts/Systems/ActorController.cs" id="1_17whu"]
+[ext_resource type="Resource" uid="uid://bc7mlt28g6tnt" path="res://Resources/Actors/Disuko.tres" id="2_y4svr"]
+[ext_resource type="Animation" uid="uid://dsv3lva20c0u" path="res://Animations/Idle.res" id="3_jhkse"]
+
+[sub_resource type="World3D" id="World3D_3wcla"]
+
+[node name="ActorController" type="SubViewport" node_paths=PackedStringArray("CharacterAnchor")]
+own_world_3d = true
+world_3d = SubResource("World3D_3wcla")
+transparent_bg = true
+size = Vector2i(1024, 2048)
+render_target_update_mode = 4
+script = ExtResource("1_17whu")
+_Actor = ExtResource("2_y4svr")
+CharacterAnchor = NodePath("Character")
+idle = ExtResource("3_jhkse")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.93384, 11.4196)
+projection = 1
+size = 4.89099
+
+[node name="Character" type="Node3D" parent="."]

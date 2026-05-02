@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djhhcdxi65unx"
+path="res://.godot/imported/Ice Cream Parlor Theme Loop.mp3-00005dd0c193f41c3a733f6424d4b66e.mp3str"
+
+[deps]
+
+source_file="res://Music/Ice Cream Parlor Theme Loop.mp3"
+dest_files=["res://.godot/imported/Ice Cream Parlor Theme Loop.mp3-00005dd0c193f41c3a733f6424d4b66e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

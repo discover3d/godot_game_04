@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Actor" load_steps=3 format=3 uid="uid://7o8ejldko1h0"]
+
+[ext_resource type="Script" path="res://Systems/Actors/Actor.cs" id="1_0cjr3"]
+[ext_resource type="PackedScene" uid="uid://boaqyprvvqttf" path="res://3D Models/Shiku/ShikuIdle.fbx" id="1_kcsd7"]
+
+[resource]
+script = ExtResource("1_0cjr3")
+Character = 2
+Model = ExtResource("1_kcsd7")
+DefaultRotation = Vector3(0, 15, 0)

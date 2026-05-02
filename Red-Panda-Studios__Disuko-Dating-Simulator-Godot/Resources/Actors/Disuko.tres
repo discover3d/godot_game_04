@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Actor" load_steps=3 format=3 uid="uid://bc7mlt28g6tnt"]
+
+[ext_resource type="PackedScene" uid="uid://csada4s3tjtvo" path="res://3D Models/Disuko/DikoIdleGodotShaders.fbx" id="1_jwpe0"]
+[ext_resource type="Script" path="res://Systems/Actors/Actor.cs" id="2_2mxco"]
+
+[resource]
+script = ExtResource("2_2mxco")
+Character = 1
+Model = ExtResource("1_jwpe0")
+DefaultRotation = Vector3(0, 20, 0)

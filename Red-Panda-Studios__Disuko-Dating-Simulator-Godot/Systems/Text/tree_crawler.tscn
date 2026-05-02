@@ -1,0 +1,87 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqdv6mf1vs0e0"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_fdtn5"]
+script/source = "using Godot;
+using System;
+using System.Reflection.Metadata.Ecma335;
+using System.Text.Json;
+
+public partial class TreeCrawler : Node2D
+{
+    public static TreeCrawler Instance;
+
+    private Dialog currentDialog;
+
+    public override void _Ready()
+    {
+        if (Instance != null)
+        {
+            QueueFree();
+            return;
+        }
+
+        Instance = this;
+
+        GD.Print(DialogTemplate());
+    }
+
+    public Dialog FindFutureDialog(int id)
+    {
+        foreach (Dialog option in currentDialog.options)
+        {
+            if (option.id == id)
+            {
+                return option;
+            }
+
+            Dialog nextDialog = FindDialog(option, id);
+
+            if (nextDialog != null)
+            {
+                return nextDialog;
+            }
+        }
+        return null;
+    }
+
+    public Dialog FindDialog(Dialog dialog, int id)
+    {
+        foreach (Dialog option in currentDialog.options)
+        {
+            if (option.id == id)
+            {
+                return option;
+            }
+
+            Dialog nextDialog = FindDialog(option, id);
+
+            if (nextDialog != null)
+            {
+                return nextDialog;
+            }
+        }
+
+        return null;
+    }
+
+    public void AdvanceText() => currentDialog = currentDialog.options[0];
+
+    public void AdvanceText(int option) => currentDialog = currentDialog.options[option];
+
+    public string CurrentText() => currentDialog.text;
+
+    public string DialogTemplate() => JsonSerializer.Serialize(new Dialog());
+}
+
+public class Dialog 
+{
+    public int id { get; set; }
+    public Dialog[] options { get; set; }
+    public bool custom { get; set; }
+    public string text { get; set; }
+    public int actor { get; set; }
+}
+"
+
+[node name="TreeCrawler" type="Node2D"]
+script = SubResource("CSharpScript_fdtn5")

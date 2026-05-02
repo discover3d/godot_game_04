@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=10 format=3 uid="uid://l7le4lnwvotl"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_olahd"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="2_cb71a"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_cffrh"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_don01"]
+
+[sub_resource type="Resource" id="Resource_5h2h5"]
+script = ExtResource("1_olahd")
+Character = 1
+Position = 0
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_hq2u3"]
+script = ExtResource("2_cb71a")
+
+[sub_resource type="Resource" id="Resource_s6xq2"]
+script = ExtResource("2_cffrh")
+AutoAdvance = false
+Text = "Pandify"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "2"
+
+[sub_resource type="Resource" id="Resource_xnefw"]
+script = ExtResource("2_cffrh")
+AutoAdvance = false
+Text = "Poodle Play Music"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "3"
+
+[sub_resource type="Resource" id="Resource_cftxy"]
+script = ExtResource("2_cffrh")
+AutoAdvance = false
+Text = "What streaming platform do you use?"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_5h2h5")])
+Event = Array[Object]([SubResource("Resource_hq2u3")])
+Responses = Array[Object]([SubResource("Resource_s6xq2"), SubResource("Resource_xnefw")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_don01")
+Scene = Array[Object]([SubResource("Resource_cftxy")])
+BranchId = "1"
+SceneId = "4"

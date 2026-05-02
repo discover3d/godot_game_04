@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=15 format=3 uid="uid://cglf5ilfp4l4o"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_c8jan"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_gb13k"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/IceCreamFlavorEvent.cs" id="3_4uwbe"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="4_7p7yi"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_c8jan")
+Character = 1
+Position = 2
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_gb13k")
+AutoAdvance = false
+Text = "[NAME] huh? That’s a really nice sounding name."
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_8scsg")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_62ytk"]
+script = ExtResource("1_c8jan")
+Character = 1
+Position = 2
+Emotion = 6
+isActive = true
+
+[sub_resource type="Resource" id="Resource_1i1vq"]
+script = ExtResource("2_gb13k")
+AutoAdvance = false
+Text = "Almost as nice sounding as my latest single release."
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_62ytk")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_0rcbf"]
+script = ExtResource("1_c8jan")
+Character = 1
+Position = 2
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_7b2kx"]
+script = ExtResource("3_4uwbe")
+
+[sub_resource type="Resource" id="Resource_70yol"]
+script = ExtResource("2_gb13k")
+AutoAdvance = false
+Text = "Psytrance Pineapple"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "3"
+
+[sub_resource type="Resource" id="Resource_3my6k"]
+script = ExtResource("2_gb13k")
+AutoAdvance = false
+Text = "Rawstyle Raspberry"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "3"
+
+[sub_resource type="Resource" id="Resource_o3qog"]
+script = ExtResource("2_gb13k")
+AutoAdvance = false
+Text = "Drum n Banana"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "3"
+
+[sub_resource type="Resource" id="Resource_ln821"]
+script = ExtResource("2_gb13k")
+AutoAdvance = false
+Text = "So, what's your favorite ice cream flavor?"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_0rcbf")])
+Event = Array[Object]([SubResource("Resource_7b2kx")])
+Responses = Array[Object]([SubResource("Resource_70yol"), SubResource("Resource_3my6k"), SubResource("Resource_o3qog")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("4_7p7yi")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_1i1vq"), SubResource("Resource_ln821")])
+BranchId = "1"
+SceneId = "1"

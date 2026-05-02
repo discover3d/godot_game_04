@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=6 format=3 uid="uid://4c2lcg1d2uuw"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_x330t"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_uqt8g"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_rrvxa"]
+
+[sub_resource type="Resource" id="Resource_odbi8"]
+script = ExtResource("1_x330t")
+Character = 2
+Position = 4
+Emotion = 3
+isActive = true
+
+[sub_resource type="Resource" id="Resource_cftxy"]
+script = ExtResource("2_uqt8g")
+AutoAdvance = false
+Text = "Did you know I make music? It’s super cool, you should check it out—"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_odbi8")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = "1"
+
+[resource]
+script = ExtResource("3_rrvxa")
+Scene = Array[Object]([SubResource("Resource_cftxy")])
+BranchId = "0"
+SceneId = "4"

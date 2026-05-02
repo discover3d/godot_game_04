@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=16 format=3 uid="uid://c46ve6c6jc7ro"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_2n5tx"]
+[ext_resource type="AudioStream" uid="uid://bmw8jk3fi6bek" path="res://Music/Ice Cream Parlor Theme Intro.mp3" id="2_1mmr0"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_yg1a4"]
+[ext_resource type="AudioStream" uid="uid://djhhcdxi65unx" path="res://Music/Ice Cream Parlor Theme Loop.mp3" id="3_yw5m7"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/MusicWithIntroEvent.cs" id="4_5jlu7"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="4_h8tw3"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/PlayerNameEvent.cs" id="6_moulc"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_2n5tx")
+Character = 1
+Position = 2
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_glokv"]
+script = ExtResource("4_5jlu7")
+_musicIntro = ExtResource("2_1mmr0")
+_musicLoop = ExtResource("3_yw5m7")
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_yg1a4")
+AutoAdvance = false
+Text = "You sit at the bar in the Interdimensional Ice Cream parlor, watching the Ice Cream Bartender scoop cones and mix sundaes. A surreal atmosphere surrounds you, and the walls seem to shift and move as if alive."
+Actor = "Narrator"
+Characters = Array[Object]([SubResource("Resource_8scsg")])
+Event = Array[Object]([SubResource("Resource_glokv")])
+Responses = Array[Object]([])
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_3f1qf"]
+script = ExtResource("1_2n5tx")
+Character = 1
+Position = 0
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_lgk6h"]
+script = ExtResource("6_moulc")
+
+[sub_resource type="Resource" id="Resource_bg7j1"]
+script = ExtResource("2_yg1a4")
+AutoAdvance = false
+Text = "Not Steven"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "1"
+
+[sub_resource type="Resource" id="Resource_xri8j"]
+script = ExtResource("2_yg1a4")
+AutoAdvance = false
+Text = "Steven"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "2"
+
+[sub_resource type="Resource" id="Resource_3orh1"]
+script = ExtResource("2_yg1a4")
+AutoAdvance = false
+Text = "Can’t decide on a flavor, huh? Same here. I’m Disuko, by the way. What’s your name?"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_3f1qf")])
+Event = Array[Object]([SubResource("Resource_lgk6h")])
+Responses = Array[Object]([SubResource("Resource_bg7j1"), SubResource("Resource_xri8j")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("4_h8tw3")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_3orh1")])
+BranchId = "0"
+SceneId = "1"

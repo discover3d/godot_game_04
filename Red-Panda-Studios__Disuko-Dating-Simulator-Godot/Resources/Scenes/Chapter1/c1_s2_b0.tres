@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=12 format=3 uid="uid://lpaibol7sca4"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_o2qb2"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_efs3k"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="3_3ixto"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="4_hp025"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_o2qb2")
+Character = 2
+Position = 0
+Emotion = 6
+isActive = true
+
+[sub_resource type="Resource" id="Resource_jxvf1"]
+script = ExtResource("1_o2qb2")
+Character = 1
+Position = 2
+Emotion = 4
+isActive = true
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_efs3k")
+AutoAdvance = false
+Text = "*finger guns* Hey [NAME]! Overheard you chatting it up with Disuko. Seems like a super awesome dude."
+Actor = "Shiku"
+Characters = Array[Object]([SubResource("Resource_8scsg"), SubResource("Resource_jxvf1")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_d7v7o"]
+script = ExtResource("3_3ixto")
+
+[sub_resource type="Resource" id="Resource_x3h3j"]
+script = ExtResource("2_efs3k")
+AutoAdvance = false
+Text = "Maybe a little..."
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "1"
+
+[sub_resource type="Resource" id="Resource_cg5wg"]
+script = ExtResource("2_efs3k")
+AutoAdvance = false
+Text = "What?! No!!"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "2"
+
+[sub_resource type="Resource" id="Resource_c4ncy"]
+script = ExtResource("2_efs3k")
+AutoAdvance = false
+Text = "*blushes* Kinda hot as well, eh?"
+Actor = "Shiku"
+Characters = null
+Event = Array[Object]([SubResource("Resource_d7v7o")])
+Responses = Array[Object]([SubResource("Resource_x3h3j"), SubResource("Resource_cg5wg")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("4_hp025")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_c4ncy")])
+BranchId = "0"
+SceneId = "2"

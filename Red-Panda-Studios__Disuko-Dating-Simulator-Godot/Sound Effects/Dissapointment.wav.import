@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://o0m5wrbf1x40"
+path="res://.godot/imported/Dissapointment.wav-3460596bcc9a9258553eca1ce37d27a9.sample"
+
+[deps]
+
+source_file="res://Sound Effects/Dissapointment.wav"
+dest_files=["res://.godot/imported/Dissapointment.wav-3460596bcc9a9258553eca1ce37d27a9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

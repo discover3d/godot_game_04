@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=10 format=3 uid="uid://de6rmogg5403j"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_4q1q0"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="2_3oh17"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="2_jl27j"]
+
+[sub_resource type="Resource" id="Resource_viwxr"]
+script = ExtResource("1_4q1q0")
+AutoAdvance = false
+Text = "Gr00tz0dd0 sq^ü¡zz0 d0bw0b?"
+Actor = "Ice Cream Bartender"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_kl7xo"]
+script = ExtResource("2_jl27j")
+
+[sub_resource type="Resource" id="Resource_n7ttr"]
+script = ExtResource("1_4q1q0")
+AutoAdvance = false
+Text = "Anything Else"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "1"
+
+[sub_resource type="Resource" id="Resource_pekfv"]
+script = ExtResource("1_4q1q0")
+AutoAdvance = false
+Text = "Same as first"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "2"
+
+[sub_resource type="Resource" id="Resource_gjgu1"]
+script = ExtResource("1_4q1q0")
+AutoAdvance = false
+Text = "Bhloroform"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "3"
+
+[sub_resource type="Resource" id="Resource_dwfnu"]
+script = ExtResource("1_4q1q0")
+AutoAdvance = false
+Text = "Right! Ice cream orders! Hm... Could I get 3 scoops of Bhloroform on a snazzberry cone please?"
+Actor = "Disuko"
+Characters = null
+Event = Array[Object]([SubResource("Resource_kl7xo")])
+Responses = Array[Object]([SubResource("Resource_n7ttr"), SubResource("Resource_pekfv"), SubResource("Resource_gjgu1")])
+IsResponse = false
+Branch = "4"
+
+[resource]
+script = ExtResource("2_3oh17")
+Scene = Array[Object]([SubResource("Resource_viwxr"), SubResource("Resource_dwfnu")])
+BranchId = "1"
+SceneId = "5"

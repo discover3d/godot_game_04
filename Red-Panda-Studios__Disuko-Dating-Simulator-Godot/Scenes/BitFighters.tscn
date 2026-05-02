@@ -1,0 +1,126 @@
+[gd_scene load_steps=8 format=3 uid="uid://dammpq3v2w6ur"]
+
+[ext_resource type="Script" path="res://Scripts/BitFightersManager.cs" id="1_tk7xu"]
+[ext_resource type="Texture2D" uid="uid://bj514rjr50smd" path="res://Art/Backgrounds/BitFightersArcade.png" id="2_oj8hp"]
+[ext_resource type="Texture2D" uid="uid://d1pt3ux0nceq1" path="res://Art/BitFighters/TerriIdle.png" id="3_pm4nk"]
+[ext_resource type="Script" path="res://Scripts/BitFightersFighter.cs" id="4_0to7i"]
+[ext_resource type="Texture2D" uid="uid://daefw0100wycy" path="res://Art/BitFighters/TerriPunch.png" id="5_ibtsk"]
+[ext_resource type="FontFile" uid="uid://bj6k5l4v2sw8f" path="res://Fonts/Keqima.otf" id="5_kfgyw"]
+[ext_resource type="Texture2D" uid="uid://dbut44wyafact" path="res://Art/BitFighters/Background.png" id="6_n0vhv"]
+
+[node name="BitFighters" type="Node2D" node_paths=PackedStringArray("_fighter", "_gameTimer", "_playerScoreText", "_shikuScoreText", "_timerText")]
+script = ExtResource("1_tk7xu")
+Cooldown = 0.2
+_fighter = NodePath("TerriFighter")
+_gameTimer = NodePath("Timer")
+_playerScoreText = NodePath("PlayerScore")
+_shikuScoreText = NodePath("ShikuScore")
+_timerText = NodePath("TimerText")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(579, 321)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_oj8hp")
+
+[node name="TerriFighter" type="Node2D" parent="." node_paths=PackedStringArray("manager", "sprite")]
+z_index = 1
+position = Vector2(386, 218)
+script = ExtResource("4_0to7i")
+manager = NodePath("..")
+sprite = NodePath("Button/TerriIdle")
+idleSprite = ExtResource("3_pm4nk")
+punchSprite = ExtResource("5_ibtsk")
+
+[node name="Button" type="Button" parent="TerriFighter"]
+offset_right = 139.0
+offset_bottom = 157.0
+theme_type_variation = &"FlatButton"
+
+[node name="TerriIdle" type="Sprite2D" parent="TerriFighter/Button"]
+z_index = 1
+texture_filter = 1
+position = Vector2(67, 68)
+scale = Vector2(4.2, 4.2)
+texture = ExtResource("3_pm4nk")
+
+[node name="Shiku Fighter" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(763, 209)
+scale = Vector2(-0.960001, 1)
+
+[node name="TerriIdle" type="Sprite2D" parent="Shiku Fighter"]
+z_index = 1
+texture_filter = 1
+position = Vector2(67, 68)
+scale = Vector2(4.2, 4.2)
+texture = ExtResource("3_pm4nk")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+
+[node name="PlayerScore" type="RichTextLabel" parent="."]
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 416.0
+offset_top = 115.0
+offset_right = 506.0
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.466667, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("5_kfgyw")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "9999"
+
+[node name="ShikuScore" type="RichTextLabel" parent="."]
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 668.175
+offset_top = 115.0
+offset_right = 758.175
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 0.34902, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("5_kfgyw")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "9999"
+
+[node name="TimerText" type="RichTextLabel" parent="."]
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 544.0
+offset_top = 401.0
+offset_right = 634.0
+offset_bottom = 439.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 0.34902, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("5_kfgyw")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]9999[/center]"
+
+[node name="BitFightersBackground" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(585.5, 239.5)
+scale = Vector2(2.73125, 2.73125)
+texture = ExtResource("6_n0vhv")
+
+[connection signal="button_down" from="TerriFighter/Button" to="TerriFighter" method="Punch"]
+[connection signal="button_up" from="TerriFighter/Button" to="TerriFighter" method="Idle"]
+[connection signal="pressed" from="TerriFighter/Button" to="TerriFighter" method="OnSpriteClicked"]
+[connection signal="timeout" from="Timer" to="." method="GameEnd"]

@@ -1,0 +1,64 @@
+[gd_scene load_steps=14 format=3 uid="uid://c2pqt7d3234ja"]
+
+[ext_resource type="Script" path="res://Scripts/Systems/DialogManager.cs" id="1_ioabn"]
+[ext_resource type="Script" path="res://Scripts/Systems/EventManager.cs" id="1_jocxy"]
+[ext_resource type="Script" path="res://Scripts/Systems/InputManager.cs" id="3_cxfuo"]
+[ext_resource type="Script" path="res://Scripts/Systems/ResponseWizard.cs" id="4_vhios"]
+[ext_resource type="Script" path="res://Scripts/Systems/StoryManager.cs" id="5_rhb7r"]
+[ext_resource type="Script" path="res://Scripts/Resources/Chapter.cs" id="6_mxyh3"]
+[ext_resource type="Script" path="res://Scripts/Systems/AudioManager.cs" id="9_5pi88"]
+[ext_resource type="Script" path="res://Scripts/Systems/MiniGameManager.cs" id="9_d3m3o"]
+[ext_resource type="Script" path="res://Scripts/Systems/ActorManager.cs" id="10_fv3oo"]
+[ext_resource type="Script" path="res://Scripts/GameStateManager.cs" id="10_h6yvd"]
+[ext_resource type="Resource" uid="uid://bc7mlt28g6tnt" path="res://Resources/Actors/Disuko.tres" id="11_dm6m5"]
+[ext_resource type="Resource" uid="uid://7o8ejldko1h0" path="res://Resources/Actors/Shiku.tres" id="12_rimvq"]
+
+[sub_resource type="Resource" id="Resource_8h1ii"]
+script = ExtResource("6_mxyh3")
+Path = "res://Resources/Scenes/Chapter1/"
+Name = "Chapter1"
+UID = "1"
+
+[node name="GameManager" type="Node2D"]
+
+[node name="EventManager" type="Node2D" parent="."]
+script = ExtResource("1_jocxy")
+
+[node name="DialogManager" type="Node2D" parent="."]
+script = ExtResource("1_ioabn")
+TextSpeed = 0.02
+
+[node name="InputManager" type="Node2D" parent="."]
+script = ExtResource("3_cxfuo")
+
+[node name="ResponseWizard" type="Node2D" parent="."]
+script = ExtResource("4_vhios")
+
+[node name="StoryManager" type="Node2D" parent="."]
+script = ExtResource("5_rhb7r")
+Chapters = Array[Object]([SubResource("Resource_8h1ii")])
+
+[node name="AudioManager" type="Node2D" parent="." node_paths=PackedStringArray("_sfxPlayer", "_bgmPlayer")]
+script = ExtResource("9_5pi88")
+_sfxPlayer = NodePath("SFXPlayer")
+_bgmPlayer = NodePath("BGMPlayer")
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="AudioManager"]
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="AudioManager"]
+volume_db = -80.0
+
+[node name="GameStateManager" type="Node2D" parent="."]
+script = ExtResource("10_h6yvd")
+
+[node name="MiniGameManager" type="Node" parent="."]
+script = ExtResource("9_d3m3o")
+
+[node name="ActorManager" type="Node" parent="."]
+script = ExtResource("10_fv3oo")
+Actors = Array[Object]([ExtResource("11_dm6m5"), ExtResource("12_rimvq")])
+ActorDisplayPath = "res://Nodes/Actors/Actor.tscn"
+Positions = PackedFloat32Array(-300, -150, 0, 150, 300)
+DefaultMesh = ExtResource("11_dm6m5")
+
+[connection signal="finished" from="AudioManager/BGMPlayer" to="AudioManager" method="OnIntroFinished"]

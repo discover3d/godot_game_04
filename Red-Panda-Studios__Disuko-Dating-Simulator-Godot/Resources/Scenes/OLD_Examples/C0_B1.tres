@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=6 format=3 uid="uid://2s2ke085c7xq"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_6jn46"]
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_qui4l"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="1_u3yh5"]
+
+[sub_resource type="Resource" id="Resource_31jug"]
+script = ExtResource("1_qui4l")
+Character = 1
+Position = 0
+Emotion = 4
+isActive = true
+
+[sub_resource type="Resource" id="Resource_rfsji"]
+script = ExtResource("1_6jn46")
+AutoAdvance = false
+Text = "You installed arch..."
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_31jug")])
+Event = 500
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("1_u3yh5")
+Scene = Array[Object]([SubResource("Resource_rfsji")])
+BranchId = "C0_B1"
+SceneId = ""

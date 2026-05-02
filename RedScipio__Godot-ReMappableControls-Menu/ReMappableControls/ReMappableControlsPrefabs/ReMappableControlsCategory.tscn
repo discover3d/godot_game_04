@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3 uid="uid://dobbw5ca4ajxr"]
+
+[ext_resource type="Script" uid="uid://doagf1hlsp651" path="res://ReMappableControls/ReMappableControlsScripts/re_mappable_controls_category.gd" id="1_ahfta"]
+
+[node name="ReMappableControlsCategory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_ahfta")
+
+[node name="CategoryGridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CategoryNameLabel" type="Label" parent="CategoryGridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+uppercase = true
+
+[node name="InputsGridContainer" type="GridContainer" parent="CategoryGridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwx2v4nvrlaa0"]
+
+[ext_resource type="Script" uid="uid://bdbe3ebsd6gtu" path="res://ReMappableControls/ReMappableControlsScripts/controls_manager.gd" id="1_v12wi"]
+
+[node name="ControlsManager" type="Node"]
+script = ExtResource("1_v12wi")

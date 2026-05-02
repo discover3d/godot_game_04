@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=14 format=3 uid="uid://dvns1v33nvlq6"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_16mrq"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_n6h40"]
+[ext_resource type="Resource" uid="uid://dtlti8xccljmv" path="res://Resources/Events/Response.tres" id="3_qshlk"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="4_h23o3"]
+
+[sub_resource type="Resource" id="Resource_vc5pk"]
+script = ExtResource("1_16mrq")
+Character = 1
+Position = 2
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_ts287"]
+script = ExtResource("2_n6h40")
+AutoAdvance = true
+Text = "Disuko..."
+Actor = "Red"
+Characters = Array[Object]([SubResource("Resource_vc5pk")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_cuxqh"]
+script = ExtResource("1_16mrq")
+Character = 2
+Position = 4
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_e1amb"]
+script = ExtResource("2_n6h40")
+AutoAdvance = false
+Text = "I don't feel so good..."
+Actor = "Red"
+Characters = Array[Object]([SubResource("Resource_cuxqh")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_7kpcf"]
+script = ExtResource("1_16mrq")
+Character = 2
+Position = 4
+Emotion = 0
+isActive = false
+
+[sub_resource type="Resource" id="Resource_sdac3"]
+script = ExtResource("1_16mrq")
+Character = 1
+Position = 2
+Emotion = 4
+isActive = true
+
+[sub_resource type="Resource" id="Resource_3wsl3"]
+script = ExtResource("2_n6h40")
+AutoAdvance = false
+Text = "Install Arch"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "1"
+
+[sub_resource type="Resource" id="Resource_l37v3"]
+script = ExtResource("2_n6h40")
+AutoAdvance = false
+Text = "Don't install Arch"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "2"
+
+[sub_resource type="Resource" id="Resource_7n15f"]
+script = ExtResource("2_n6h40")
+AutoAdvance = false
+Text = "Red! No! Don't install Arch!"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_7kpcf"), SubResource("Resource_sdac3")])
+Event = Array[Object]([ExtResource("3_qshlk")])
+Responses = Array[Object]([SubResource("Resource_3wsl3"), SubResource("Resource_l37v3")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("4_h23o3")
+Scene = Array[Object]([SubResource("Resource_ts287"), SubResource("Resource_e1amb"), SubResource("Resource_7n15f")])
+BranchId = "C0_B0"
+SceneId = ""

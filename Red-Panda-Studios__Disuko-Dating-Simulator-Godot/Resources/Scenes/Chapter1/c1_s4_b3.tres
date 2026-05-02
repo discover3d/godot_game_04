@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=8 format=3 uid="uid://dbj501b281ro8"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="1_8pak5"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="1_mb5gq"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_wyqaa"]
+
+[sub_resource type="Resource" id="Resource_n7252"]
+script = ExtResource("1_mb5gq")
+
+[sub_resource type="Resource" id="Resource_h2qs3"]
+script = ExtResource("1_wyqaa")
+AutoAdvance = false
+Text = "Um. Of course not!"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "4"
+
+[sub_resource type="Resource" id="Resource_fajj7"]
+script = ExtResource("1_wyqaa")
+AutoAdvance = false
+Text = "Yes."
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "5"
+
+[sub_resource type="Resource" id="Resource_viwxr"]
+script = ExtResource("1_wyqaa")
+AutoAdvance = false
+Text = " G-google play? For MUSIC?! You monster! What is wrong with you?! Are you serious?"
+Actor = "Disuko"
+Characters = null
+Event = Array[Object]([SubResource("Resource_n7252")])
+Responses = Array[Object]([SubResource("Resource_h2qs3"), SubResource("Resource_fajj7")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("1_8pak5")
+Scene = Array[Object]([SubResource("Resource_viwxr")])
+BranchId = "3"
+SceneId = "4"

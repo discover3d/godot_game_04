@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=9 format=3 uid="uid://bnwfja7vvc6xm"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="1_8gysk"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_h1bld"]
+
+[sub_resource type="Resource" id="Resource_kfhx5"]
+script = ExtResource("1_8gysk")
+AutoAdvance = false
+Text = "Haha! Great! Say, to celebrate our date, do you wanna try eachother’s flavors? To get to know each other a little better?"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_1fp5v"]
+script = ExtResource("1_8gysk")
+AutoAdvance = false
+Text = "You and Disuko swap Ice Creams"
+Actor = "Narrator"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_22wox"]
+script = ExtResource("1_8gysk")
+AutoAdvance = false
+Text = "NOMNOMNOMNOMNOM—Hey, [NAME], are you alright?"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_ag4ql"]
+script = ExtResource("1_8gysk")
+AutoAdvance = false
+Text = "Anyways, NOMNOMNOMNOM...."
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_pkk67"]
+script = ExtResource("1_8gysk")
+AutoAdvance = false
+Text = "As you take your first bite, you begin to drift off..."
+Actor = "Narrator"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_hxu8n"]
+script = ExtResource("1_8gysk")
+AutoAdvance = false
+Text = "NOMNOMNOM- wait, [NAME]??"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_h1bld")
+Scene = Array[Object]([SubResource("Resource_kfhx5"), SubResource("Resource_1fp5v"), SubResource("Resource_22wox"), SubResource("Resource_ag4ql"), SubResource("Resource_pkk67"), SubResource("Resource_hxu8n")])
+BranchId = "5"
+SceneId = "5"

@@ -1,0 +1,153 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=22 format=3 uid="uid://dnrctjmwy05my"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_ins0i"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_8hi25"]
+[ext_resource type="AudioStream" uid="uid://crjolq455qiff" path="res://Music/STEVEN Intro.mp3" id="2_ipe7x"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_71gbp"]
+[ext_resource type="AudioStream" uid="uid://vxjdn2avbqr8" path="res://Music/STEVEN Loop.mp3" id="3_oi2qj"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/MusicWithIntroEvent.cs" id="4_3oekm"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_ins0i")
+Character = 1
+Position = 0
+Emotion = 2
+isActive = true
+
+[sub_resource type="Resource" id="Resource_pq2ou"]
+script = ExtResource("4_3oekm")
+_musicIntro = ExtResource("2_ipe7x")
+_musicLoop = ExtResource("3_oi2qj")
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_8hi25")
+AutoAdvance = true
+Text = "Steven? Seriously? That’s genuinely terrible. I’m actually sick to my stomach hearing that. I think I’ve lost my appetite. Wow—"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_8scsg")])
+Event = Array[Object]([SubResource("Resource_pq2ou")])
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_firro"]
+script = ExtResource("2_8hi25")
+AutoAdvance = true
+Text = "god, people actually name their kids Steven?"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_c22vv"]
+script = ExtResource("2_8hi25")
+AutoAdvance = true
+Text = "I can't even imagine"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_qhbes"]
+script = ExtResource("2_8hi25")
+AutoAdvance = false
+Text = "..."
+Actor = "You"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_cr21n"]
+script = ExtResource("2_8hi25")
+AutoAdvance = true
+Text = "really? Steven? I don’t even know what to say,"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_w88kh"]
+script = ExtResource("1_ins0i")
+Character = 1
+Position = 0
+Emotion = 4
+isActive = true
+
+[sub_resource type="Resource" id="Resource_4f0m3"]
+script = ExtResource("2_8hi25")
+AutoAdvance = true
+Text = "Hey! Everyone! This guy is named Steven! Steven!! Isn’t that awful?"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_w88kh")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_b0446"]
+script = ExtResource("1_ins0i")
+Character = 3
+Position = 4
+Emotion = 2
+isActive = true
+
+[sub_resource type="Resource" id="Resource_4kk1a"]
+script = ExtResource("2_8hi25")
+AutoAdvance = false
+Text = "wow yeah sure yeah that really is a really bad name i’d say"
+Actor = "Alien"
+Characters = Array[Object]([SubResource("Resource_b0446")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_3wv8r"]
+script = ExtResource("1_ins0i")
+Character = 3
+Position = 0
+Emotion = 0
+isActive = false
+
+[sub_resource type="Resource" id="Resource_88wnp"]
+script = ExtResource("2_8hi25")
+AutoAdvance = true
+Text = "Honestly, I think Steven deserves to be shot, wow, I can’t even fathom--"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_w88kh"), SubResource("Resource_3wv8r")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_qsc3b"]
+script = ExtResource("1_ins0i")
+Character = 1
+Position = 0
+Emotion = 0
+isActive = false
+
+[sub_resource type="Resource" id="Resource_dvjcs"]
+script = ExtResource("2_8hi25")
+AutoAdvance = false
+Text = "STEVEN ENDING"
+Actor = "GAME OVER"
+Characters = Array[Object]([SubResource("Resource_qsc3b")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_71gbp")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_firro"), SubResource("Resource_c22vv"), SubResource("Resource_qhbes"), SubResource("Resource_cr21n"), SubResource("Resource_4f0m3"), SubResource("Resource_4kk1a"), SubResource("Resource_88wnp"), SubResource("Resource_dvjcs")])
+BranchId = "2"
+SceneId = "1"

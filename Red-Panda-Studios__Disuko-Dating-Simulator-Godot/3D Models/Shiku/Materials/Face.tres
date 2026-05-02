@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://25brnh4g0msu"]
+
+[ext_resource type="Texture2D" uid="uid://btv20su1vr2e1" path="res://3D Models/Shiku/ShikuFace.png" id="1_dq3g7"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_dq3g7")

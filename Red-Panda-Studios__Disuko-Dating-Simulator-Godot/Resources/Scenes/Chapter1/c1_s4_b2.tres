@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=10 format=3 uid="uid://bkofuqqdndybx"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_kyset"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_oy7qq"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/SceneSwapEvent.cs" id="3_juqvs"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_m3cb3"]
+
+[sub_resource type="Resource" id="Resource_5h2h5"]
+script = ExtResource("1_kyset")
+Character = 1
+Position = 0
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_cftxy"]
+script = ExtResource("2_oy7qq")
+AutoAdvance = false
+Text = "Awesome, I’ll send my playlists to you right now..."
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_5h2h5")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_o4pb5"]
+script = ExtResource("2_oy7qq")
+AutoAdvance = false
+Text = "I hope you like it! I really love trying to share the story of my travels throughout the universe in my music, we all come from different backgrounds and have our own stories to tell!"
+Actor = "Disuko"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_hyhq6"]
+script = ExtResource("3_juqvs")
+SceneId = 5
+
+[sub_resource type="Resource" id="Resource_5m8bn"]
+script = ExtResource("2_oy7qq")
+AutoAdvance = false
+Text = "I gotta say, meeting you here, could be the start of a pretty interesting story..."
+Actor = "Disuko"
+Characters = null
+Event = Array[Object]([SubResource("Resource_hyhq6")])
+Responses = Array[Object]([])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_m3cb3")
+Scene = Array[Object]([SubResource("Resource_cftxy"), SubResource("Resource_o4pb5"), SubResource("Resource_5m8bn")])
+BranchId = "2"
+SceneId = "4"

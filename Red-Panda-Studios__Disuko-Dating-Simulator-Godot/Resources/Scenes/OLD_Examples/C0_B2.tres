@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=6 format=3 uid="uid://b27b504ht422q"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="1_0gmwb"]
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_7usce"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_jylao"]
+
+[sub_resource type="Resource" id="Resource_esy7j"]
+script = ExtResource("1_7usce")
+Character = 1
+Position = 0
+Emotion = 6
+isActive = true
+
+[sub_resource type="Resource" id="Resource_5olcn"]
+script = ExtResource("2_jylao")
+AutoAdvance = false
+Text = "Ok thank god..."
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_esy7j")])
+Event = 500
+Responses = null
+IsResponse = false
+
+[resource]
+script = ExtResource("1_0gmwb")
+Scene = Array[Object]([SubResource("Resource_5olcn")])
+BranchId = "C0_B2"

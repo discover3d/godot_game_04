@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ResponseEvent" load_steps=2 format=3 uid="uid://c4bf021w8dtie"]
+
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="1_ccj6x"]
+
+[resource]
+script = ExtResource("1_ccj6x")

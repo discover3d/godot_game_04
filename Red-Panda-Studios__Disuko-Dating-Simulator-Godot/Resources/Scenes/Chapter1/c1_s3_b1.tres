@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=13 format=3 uid="uid://fj0fg5i6jaq"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_8lk4v"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_yscpy"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_m6dn8"]
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/SceneSwapEvent.cs" id="3_nf4p0"]
+
+[sub_resource type="Resource" id="Resource_odbi8"]
+script = ExtResource("1_8lk4v")
+Character = 2
+Position = 4
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_cftxy"]
+script = ExtResource("2_yscpy")
+AutoAdvance = false
+Text = "THAT’S RIGHT! L! TAKE THE L! LOSER! IM THE BEST! YOU SUCK! HAHHAHAHAAHHAHHAHHA"
+Actor = "Shiku"
+Characters = Array[Object]([SubResource("Resource_odbi8")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_wjyv1"]
+script = ExtResource("1_8lk4v")
+Character = 2
+Position = 0
+Emotion = 0
+isActive = false
+
+[sub_resource type="Resource" id="Resource_q553i"]
+script = ExtResource("1_8lk4v")
+Character = 1
+Position = 0
+Emotion = 1
+isActive = true
+
+[sub_resource type="Resource" id="Resource_5mnos"]
+script = ExtResource("2_yscpy")
+AutoAdvance = false
+Text = "...yikes. I just watched a murder. Hey, it’s alright though--"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_wjyv1"), SubResource("Resource_q553i")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_nc7e5"]
+script = ExtResource("1_8lk4v")
+Character = 1
+Position = 0
+Emotion = 0
+isActive = true
+
+[sub_resource type="Resource" id="Resource_22s76"]
+script = ExtResource("3_nf4p0")
+SceneId = 4
+
+[sub_resource type="Resource" id="Resource_hcmfm"]
+script = ExtResource("2_yscpy")
+AutoAdvance = false
+Text = "BitFighters is my favorite game! Maybe we could *blushes* train together sometime!"
+Actor = "Disuko"
+Characters = Array[Object]([SubResource("Resource_nc7e5")])
+Event = Array[Object]([SubResource("Resource_22s76")])
+Responses = Array[Object]([])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_m6dn8")
+Scene = Array[Object]([SubResource("Resource_cftxy"), SubResource("Resource_5mnos"), SubResource("Resource_hcmfm")])
+BranchId = "1"
+SceneId = "3"

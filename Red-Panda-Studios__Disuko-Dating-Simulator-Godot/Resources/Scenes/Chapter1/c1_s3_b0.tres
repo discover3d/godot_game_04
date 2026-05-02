@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=8 format=3 uid="uid://f0ms3c34ppvw"]
+
+[ext_resource type="Script" path="res://Scripts/Systems/Event System/Events/ResponseEvent.cs" id="1_jpmfi"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_3fgvw"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_ea8tx"]
+
+[sub_resource type="Resource" id="Resource_n8avb"]
+script = ExtResource("1_jpmfi")
+
+[sub_resource type="Resource" id="Resource_454hs"]
+script = ExtResource("2_3fgvw")
+AutoAdvance = false
+Text = "Player Won"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "2"
+
+[sub_resource type="Resource" id="Resource_u8bws"]
+script = ExtResource("2_3fgvw")
+AutoAdvance = false
+Text = "Shiku Won"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = true
+Branch = "1"
+
+[sub_resource type="Resource" id="Resource_hv67m"]
+script = ExtResource("2_3fgvw")
+AutoAdvance = false
+Text = "Who won bitfighters?"
+Actor = ""
+Characters = null
+Event = Array[Object]([SubResource("Resource_n8avb")])
+Responses = Array[Object]([SubResource("Resource_454hs"), SubResource("Resource_u8bws")])
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_ea8tx")
+Scene = Array[Object]([SubResource("Resource_hv67m")])
+BranchId = "0"
+SceneId = "3"

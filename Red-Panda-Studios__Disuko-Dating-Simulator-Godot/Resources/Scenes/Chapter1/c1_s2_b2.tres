@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="ScenePlay" load_steps=12 format=3 uid="uid://dfrkx2jkjku63"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CharacterUpdate.cs" id="1_11qbn"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dialog.cs" id="2_8cnoy"]
+[ext_resource type="Script" path="res://Scripts/Resources/ScenePlay.cs" id="3_apvmk"]
+
+[sub_resource type="Resource" id="Resource_8scsg"]
+script = ExtResource("1_11qbn")
+Character = 2
+Position = 0
+Emotion = 6
+isActive = true
+
+[sub_resource type="Resource" id="Resource_e21qe"]
+script = ExtResource("2_8cnoy")
+AutoAdvance = false
+Text = "Heh, more for me I guess."
+Actor = "Shiku"
+Characters = Array[Object]([SubResource("Resource_8scsg")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_gr0re"]
+script = ExtResource("1_11qbn")
+Character = 2
+Position = 2
+Emotion = 0
+isActive = false
+
+[sub_resource type="Resource" id="Resource_gsm4i"]
+script = ExtResource("2_8cnoy")
+AutoAdvance = false
+Text = "HEY PANDA BOY~"
+Actor = "Shiku"
+Characters = Array[Object]([SubResource("Resource_gr0re")])
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_dq8jw"]
+script = ExtResource("2_8cnoy")
+AutoAdvance = false
+Text = "For the sake of your sanity, I will not be describing what occurs next."
+Actor = "Narrator"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_u3sw5"]
+script = ExtResource("2_8cnoy")
+AutoAdvance = false
+Text = "..."
+Actor = "Player"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_6hurb"]
+script = ExtResource("2_8cnoy")
+AutoAdvance = false
+Text = "hey man wanna read my furry fanfiction"
+Actor = "JEOY MIDNIGHT SYNTAX TRASN CAN HERO RAY"
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[sub_resource type="Resource" id="Resource_46qya"]
+script = ExtResource("2_8cnoy")
+AutoAdvance = false
+Text = "(AO3 Ending)"
+Actor = ""
+Characters = null
+Event = null
+Responses = null
+IsResponse = false
+Branch = ""
+
+[resource]
+script = ExtResource("3_apvmk")
+Scene = Array[Object]([SubResource("Resource_e21qe"), SubResource("Resource_gsm4i"), SubResource("Resource_dq8jw"), SubResource("Resource_u3sw5"), SubResource("Resource_6hurb"), SubResource("Resource_46qya")])
+BranchId = "2"
+SceneId = "2"
